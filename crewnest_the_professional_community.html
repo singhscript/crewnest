@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="en" class="light" data-palette="teal-amber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrewNest — Where Professionals Discuss Work, AI & Careers</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       CURATED ALTERNATIVE COLOR THEMES (CSS VARIABLES)
+       ========================================================================= */
+    :root,
+    html[data-palette="teal-amber"] {
+      --bg-canvas: #F3F6F8;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EEF2F6;
+      --bg-hover: #E6ECF2;
+      --border-color: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --brand-primary: #0D9488;
+      --brand-hover: #0F766E;
+      --brand-soft: rgba(13, 148, 136, 0.12);
+      --upvote-color: #D97706;
+      --upvote-soft: rgba(217, 119, 6, 0.12);
+      --downvote-color: #6366F1;
+      --downvote-soft: rgba(99, 102, 241, 0.12);
+    }
+
+    html.dark[data-palette="teal-amber"] {
+      --bg-canvas: #0B1120;
+      --bg-card: #111827;
+      --bg-subtle: #161F31;
+      --bg-hover: #1E293B;
+      --border-color: #1E293B;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --brand-primary: #14B8A6;
+      --brand-hover: #0D9488;
+      --brand-soft: rgba(20, 184, 166, 0.16);
+      --upvote-color: #FBBF24;
+      --upvote-soft: rgba(251, 191, 36, 0.15);
+      --downvote-color: #818CF8;
+      --downvote-soft: rgba(129, 140, 248, 0.15);
+    }
+
+    /* Palette 2: Indigo & Coral */
+    html[data-palette="indigo-coral"] {
+      --bg-canvas: #F4F5FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #ECEEF7;
+      --bg-hover: #E2E5F3;
+      --border-color: #DDE1EE;
+      --text-primary: #111322;
+      --text-secondary: #444963;
+      --text-muted: #69708F;
+      --brand-primary: #4F46E5;
+      --brand-hover: #4338CA;
+      --brand-soft: rgba(79, 70, 229, 0.12);
+      --upvote-color: #F97316;
+      --upvote-soft: rgba(249, 115, 22, 0.12);
+      --downvote-color: #0EA5E9;
+      --downvote-soft: rgba(14, 165, 233, 0.12);
+    }
+
+    html.dark[data-palette="indigo-coral"] {
+      --bg-canvas: #0C0E1A;
+      --bg-card: #131629;
+      --bg-subtle: #1A1F38;
+      --bg-hover: #222847;
+      --border-color: #252B4A;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --brand-primary: #6366F1;
+      --brand-hover: #4F46E5;
+      --brand-soft: rgba(99, 102, 241, 0.18);
+      --upvote-color: #FB923C;
+      --upvote-soft: rgba(251, 146, 60, 0.16);
+      --downvote-color: #38BDF8;
+      --downvote-soft: rgba(56, 189, 248, 0.16);
+    }
+
+    /* Palette 3: Forest & Gold */
+    html[data-palette="forest-gold"] {
+      --bg-canvas: #F3F7F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #E9F0EC;
+      --bg-hover: #DCE7E1;
+      --border-color: #D7E4DD;
+      --text-primary: #0F1F18;
+      --text-secondary: #3E544A;
+      --text-muted: #607A6E;
+      --brand-primary: #059669;
+      --brand-hover: #047857;
+      --brand-soft: rgba(5, 150, 105, 0.12);
+      --upvote-color: #CA8A04;
+      --upvote-soft: rgba(202, 138, 4, 0.14);
+      --downvote-color: #6366F1;
+      --downvote-soft: rgba(99, 102, 241, 0.12);
+    }
+
+    html.dark[data-palette="forest-gold"] {
+      --bg-canvas: #091310;
+      --bg-card: #101E19;
+      --bg-subtle: #162922;
+      --bg-hover: #1D352C;
+      --border-color: #1E362D;
+      --text-primary: #ECFDF5;
+      --text-secondary: #C6DCD3;
+      --text-muted: #8AA89C;
+      --brand-primary: #10B981;
+      --brand-hover: #059669;
+      --brand-soft: rgba(16, 185, 129, 0.18);
+      --upvote-color: #EAB308;
+      --upvote-soft: rgba(234, 179, 8, 0.18);
+      --downvote-color: #818CF8;
+      --downvote-soft: rgba(129, 140, 248, 0.16);
+    }
+
+    /* Semantic Utility Classes powered by CSS Variables */
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cn-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+    .cn-subtle {
+      background-color: var(--bg-subtle);
+    }
+    .cn-border {
+      border-color: var(--border-color);
+    }
+    .cn-text-primary { color: var(--text-primary); }
+    .cn-text-secondary { color: var(--text-secondary); }
+    .cn-text-muted { color: var(--text-muted); }
+
+    .cn-btn-primary {
+      background-color: var(--brand-primary);
+      color: #FFFFFF;
+    }
+    .cn-btn-primary:hover {
+      background-color: var(--brand-hover);
+    }
+    .cn-brand-text {
+      color: var(--brand-primary);
+    }
+    .cn-brand-soft {
+      background-color: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+    .cn-hover:hover {
+      background-color: var(--bg-hover);
+    }
+    .cn-input {
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      color: var(--text-primary);
+    }
+    .cn-input:focus {
+      border-color: var(--brand-primary);
+      background-color: var(--bg-card);
+      outline: none;
+    }
+    .cn-upvote-active {
+      color: var(--upvote-color);
+      background-color: var(--upvote-soft);
+    }
+    .cn-downvote-active {
+      color: var(--downvote-color);
+      background-color: var(--downvote-soft);
+    }
+
+    /* Scrollbars */
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Thread collapse vertical line */
+    .thread-line {
+      width: 2px;
+      background-color: var(--border-color);
+      transition: background-color 0.15s ease;
+    }
+    .thread-line-btn:hover .thread-line {
+      background-color: var(--brand-primary);
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 h-14 cn-card border-b px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
+    <!-- Left: Mobile Drawer Toggle + CrewNest Custom SVG Logo -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="mobileMenuBtn" onclick="toggleMobileSidebar()" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-full cn-hover cn-text-secondary">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <button onclick="navigateHome()" class="flex items-center gap-2.5 group focus:outline-none">
+        <!-- Custom CrewNest Geometric Woven Nest + Crew Nodes SVG Badge -->
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-hover));">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Interlocking woven nest arcs -->
+            <path d="M5 18.5C7.8 23.2 12.2 25.5 16 25.5C19.8 25.5 24.2 23.2 27 18.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M7.5 14.5C10.5 19.2 14.2 21.2 18.5 20.5C21.8 20 24.5 17.8 26 14.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.9"/>
+            <path d="M6.5 15C9.5 12.2 13.5 11.2 17.5 12.2C21 13.1 23.8 15.2 25.5 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+            <!-- Connected crew nodes -->
+            <circle cx="11" cy="11" r="2.2" fill="#FFFFFF"/>
+            <circle cx="16" cy="8.5" r="2.5" fill="#FBBF24"/>
+            <circle cx="21" cy="11" r="2.2" fill="#FFFFFF"/>
+            <path d="M12.8 10.1L14.2 9.4M17.8 9.4L19.2 10.1" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="hidden sm:flex flex-col items-start leading-none">
+          <span class="font-display text-lg font-extrabold tracking-tight cn-text-primary">Crew<span class="cn-brand-text">Nest</span></span>
+          <span class="text-[10px] font-medium cn-text-muted tracking-wide">Work • AI • Careers</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Center: Rounded Live Search Bar with Quick Community Matches -->
+    <div class="flex-1 max-w-2xl mx-1 sm:mx-4 relative" id="searchWrapper">
+      <div class="relative flex items-center">
+        <svg class="w-4 h-4 cn-text-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input
+          id="globalSearchInput"
+          type="text"
+          oninput="handleSearch(this.value)"
+          onfocus="renderSearchDropdown()"
+          placeholder="Search CrewNest posts, companies, or c/communities..."
+          class="w-full h-10 pl-10 pr-9 rounded-full cn-input text-sm placeholder:text-slate-400 transition-all"
+        />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 p-1 cn-text-muted hover:cn-text-primary rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Quick Community Matches Dropdown -->
+      <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-1.5 cn-card border rounded-2xl shadow-xl overflow-hidden z-50"></div>
+    </div>
+
+    <!-- Right: Create, Palette Switcher, Dark Mode, Notifications, Auth -->
+    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+      <button onclick="openCreatePostModal()" class="flex items-center gap-1.5 px-3 sm:px-3.5 h-9 rounded-full text-sm font-semibold cn-text-primary cn-hover border cn-border transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <span class="hidden md:inline">Create</span>
+      </button>
+
+      <!-- Color Theme Palette Switcher Dropdown -->
+      <div class="relative" id="paletteMenuWrapper">
+        <button onclick="togglePaletteMenu()" title="Switch Color Theme" class="w-9 h-9 rounded-full flex items-center justify-center cn-hover cn-text-secondary transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+        </button>
+        <div id="paletteDropdown" class="hidden absolute right-0 mt-2 w-56 cn-card border rounded-2xl shadow-xl p-2 z-50">
+          <p class="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider cn-text-muted">Color Theme</p>
+          <button onclick="setPalette('teal-amber')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold cn-hover transition-colors">
+            <span class="flex items-center gap-2">
+              <span class="flex -space-x-1">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#0D9488] ring-2 ring-white dark:ring-slate-900"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#D97706] ring-2 ring-white dark:ring-slate-900"></span>
+              </span>
+              <span>Teal &amp; Amber</span>
+            </span>
+            <span id="check-teal-amber" class="cn-brand-text font-bold">✓</span>
+          </button>
+          <button onclick="setPalette('indigo-coral')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold cn-hover transition-colors">
+            <span class="flex items-center gap-2">
+              <span class="flex -space-x-1">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#4F46E5] ring-2 ring-white dark:ring-slate-900"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#F97316] ring-2 ring-white dark:ring-slate-900"></span>
+              </span>
+              <span>Indigo &amp; Coral</span>
+            </span>
+            <span id="check-indigo-coral" class="cn-brand-text font-bold hidden">✓</span>
+          </button>
+          <button onclick="setPalette('forest-gold')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold cn-hover transition-colors">
+            <span class="flex items-center gap-2">
+              <span class="flex -space-x-1">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#059669] ring-2 ring-white dark:ring-slate-900"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#EAB308] ring-2 ring-white dark:ring-slate-900"></span>
+              </span>
+              <span>Forest &amp; Gold</span>
+            </span>
+            <span id="check-forest-gold" class="cn-brand-text font-bold hidden">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Light / Dark Mode Toggle -->
+      <button id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" class="w-9 h-9 rounded-full flex items-center justify-center cn-hover cn-text-secondary transition-colors">
+        <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+
+      <!-- Notifications Bell Dropdown -->
+      <div class="relative hidden sm:block" id="notifMenuWrapper">
+        <button onclick="toggleNotifMenu()" title="Notifications" class="w-9 h-9 rounded-full flex items-center justify-center cn-hover cn-text-secondary relative transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <span class="w-2 h-2 rounded-full absolute top-2 right-2" style="background-color: var(--upvote-color);"></span>
+        </button>
+        <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-72 cn-card border rounded-2xl shadow-xl p-3 z-50">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider cn-text-muted">Notifications</span>
+            <button onclick="showToast('All notifications marked as read')" class="text-[11px] font-semibold cn-brand-text hover:underline">Mark read</button>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div onclick="navigatePost('post_1'); toggleNotifMenu(false);" class="p-2 rounded-xl cn-subtle cn-hover cursor-pointer">
+              <p class="font-semibold cn-text-primary">Trending in c/AIatWork</p>
+              <p class="cn-text-muted line-clamp-2 mt-0.5">Engineering team replaced 70% of boilerplate coding with AI agents...</p>
+            </div>
+            <div onclick="navigatePost('post_3'); toggleNotifMenu(false);" class="p-2 rounded-xl cn-subtle cn-hover cursor-pointer">
+              <p class="font-semibold cn-text-primary">Hot in c/SalaryAndOffers</p>
+              <p class="cn-text-muted line-clamp-2 mt-0.5">35% hike moving from legacy IT firm to Series B AI startup...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Auth / User Menu Container -->
+      <div id="navAuthContainer" class="relative flex items-center gap-1.5"></div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE SIDEBAR BACKDROP ==================== -->
+  <div id="mobileSidebarBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-[1px]"></div>
+
+  <!-- ==================== MAIN 3-COLUMN LAYOUT ==================== -->
+  <div class="max-w-[1440px] mx-auto flex items-start min-h-[calc(100vh-3.5rem)]">
+
+    <!-- LEFT COLLAPSIBLE NAVIGATION SIDEBAR -->
+    <aside id="leftSidebar" class="fixed lg:sticky top-14 left-0 z-40 w-64 h-[calc(100vh-3.5rem)] cn-card border-r overflow-y-auto custom-scroll transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0 p-3 flex flex-col justify-between">
+      <div>
+        <!-- Main Feeds -->
+        <div class="mb-4">
+          <p class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider cn-text-muted">Feeds</p>
+          <nav class="space-y-0.5" id="leftFeedsNav"></nav>
+        </div>
+
+        <hr class="cn-border my-3" />
+
+        <!-- Communities -->
+        <div class="mb-4">
+          <p class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider cn-text-muted">Communities</p>
+          <button onclick="openCreateCommunityModal()" class="w-full flex items-center gap-2.5 px-3 py-2 mb-1.5 rounded-xl text-sm font-medium cn-text-primary cn-hover transition-colors">
+            <svg class="w-5 h-5 cn-brand-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Create a community</span>
+          </button>
+          <nav class="space-y-0.5" id="leftCommunitiesNav"></nav>
+        </div>
+      </div>
+
+      <!-- Branded Footer inside Left Sidebar -->
+      <div class="pt-3 border-t cn-border px-2 py-2 text-[11px] cn-text-muted space-y-1.5">
+        <div class="flex items-center gap-2">
+          <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background-color: var(--brand-primary);">
+            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 32 32" fill="none"><path d="M5 18.5C7.8 23.2 12.2 25.5 16 25.5C19.8 25.5 24.2 23.2 27 18.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="9.5" r="3" fill="#FBBF24"/></svg>
+          </div>
+          <span class="font-display font-bold cn-text-primary">CrewNest</span>
+          <span>• 2026</span>
+        </div>
+        <p class="leading-relaxed">The professional network for candid discussions on jobs, AI &amp; company culture.</p>
+      </div>
+    </aside>
+
+    <!-- CENTER MAIN FEED / POST DETAIL / PROFILE COLUMN -->
+    <main id="mainContent" class="flex-1 min-w-0 px-3 sm:px-6 py-4 max-w-3xl mx-auto w-full">
+      <!-- Rendered dynamically -->
+    </main>
+
+    <!-- RIGHT CONTEXTUAL SIDEBAR -->
+    <aside id="rightSidebar" class="hidden xl:block sticky top-14 w-80 h-[calc(100vh-3.5rem)] overflow-y-auto custom-scroll p-4 pl-2 shrink-0 space-y-4">
+      <!-- Rendered dynamically -->
+    </aside>
+
+  </div>
+
+  <!-- ==================== AUTH MODAL (CREWNEST + GMAIL OAUTH) ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="cn-card border rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto custom-scroll">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center cn-subtle cn-text-muted hover:cn-text-primary transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Step 1: Main Sign In / Sign Up -->
+      <div id="authStepMain">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-hover));">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+              <path d="M5 18.5C7.8 23.2 12.2 25.5 16 25.5C19.8 25.5 24.2 23.2 27 18.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M7.5 14.5C10.5 19.2 14.2 21.2 18.5 20.5C21.8 20 24.5 17.8 26 14.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.9"/>
+              <circle cx="11" cy="11" r="2.2" fill="#FFFFFF"/>
+              <circle cx="16" cy="8.5" r="2.5" fill="#FBBF24"/>
+              <circle cx="21" cy="11" r="2.2" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span class="font-display font-extrabold text-xl cn-text-primary">Crew<span class="cn-brand-text">Nest</span></span>
+        </div>
+
+        <h2 id="authModalTitle" class="font-display text-2xl font-bold cn-text-primary mb-1">Log In</h2>
+        <p class="text-xs cn-text-muted mb-5">Join verified professionals discussing jobs, AI, offers, and company culture.</p>
+
+        <!-- Prominent Continue with Google (Gmail) Button -->
+        <button onclick="showGoogleChooser()" class="w-full h-11 px-4 rounded-full border cn-border cn-card cn-hover flex items-center justify-center gap-3 font-semibold text-sm cn-text-primary shadow-xs transition-colors mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span>Continue with Google (Gmail)</span>
+        </button>
+
+        <div class="flex items-center gap-3 my-4">
+          <div class="h-px flex-1 cn-border border-b"></div>
+          <span class="text-xs font-semibold cn-text-muted uppercase">OR</span>
+          <div class="h-px flex-1 cn-border border-b"></div>
+        </div>
+
+        <!-- Email & Password Form -->
+        <form id="emailAuthForm" onsubmit="handleEmailAuthSubmit(event)" class="space-y-3">
+          <div id="signUpExtraFields" class="hidden space-y-3">
+            <input id="authUsername" type="text" placeholder="Handle (e.g. aarav_dev)" class="w-full h-11 px-4 rounded-xl cn-input text-sm" />
+            <input id="authRole" type="text" placeholder="Role (e.g. Staff Engineer • 7 YOE)" class="w-full h-11 px-4 rounded-xl cn-input text-sm" />
+          </div>
+          <input id="authEmail" type="email" required placeholder="Work email or Gmail" class="w-full h-11 px-4 rounded-xl cn-input text-sm" />
+          <input id="authPassword" type="password" required placeholder="Password" class="w-full h-11 px-4 rounded-xl cn-input text-sm" />
+
+          <button type="submit" id="authSubmitBtn" class="w-full h-11 rounded-full cn-btn-primary font-bold text-sm transition-colors shadow-sm mt-1">
+            Log In
+          </button>
+        </form>
+
+        <div class="mt-4 text-center text-xs cn-text-muted">
+          <span id="authToggleText">New to CrewNest?</span>
+          <button type="button" onclick="toggleAuthMode()" id="authToggleBtn" class="cn-brand-text font-semibold hover:underline ml-1">Sign Up</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Simulated Google Account Chooser -->
+      <div id="authStepGoogle" class="hidden">
+        <button onclick="hideGoogleChooser()" class="flex items-center gap-1 text-xs font-semibold cn-text-muted hover:cn-text-primary mb-4">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          Back
+        </button>
+
+        <div class="text-center mb-5">
+          <svg class="w-8 h-8 mx-auto mb-2" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <h3 class="font-display text-lg font-bold cn-text-primary">Choose an account</h3>
+          <p class="text-xs cn-text-muted">to continue to <span class="font-bold cn-brand-text">CrewNest</span></p>
+        </div>
+
+        <div class="space-y-2 mb-4">
+          <button onclick="loginWithDemoGoogle('aarav_sharma', 'aarav.sharma@gmail.com', 'Staff Engineer', 'AS', '#0D9488')" class="w-full flex items-center gap-3 p-3 rounded-xl border cn-border cn-hover text-left transition-colors">
+            <div class="w-9 h-9 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">AS</div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold cn-text-primary truncate">Aarav Sharma</p>
+              <p class="text-xs cn-text-muted truncate">aarav.sharma@gmail.com • Staff Engineer</p>
+            </div>
+          </button>
+
+          <button onclick="loginWithDemoGoogle('priya_nair', 'priya.nair@gmail.com', 'Product Manager', 'PN', '#6366F1')" class="w-full flex items-center gap-3 p-3 rounded-xl border cn-border cn-hover text-left transition-colors">
+            <div class="w-9 h-9 rounded-full bg-indigo-500 text-white font-bold text-sm flex items-center justify-center shrink-0">PN</div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold cn-text-primary truncate">Priya Nair</p>
+              <p class="text-xs cn-text-muted truncate">priya.nair@gmail.com • Product Manager</p>
+            </div>
+          </button>
+
+          <button onclick="loginWithDemoGoogle('rohan_verma', 'rohan.verma@gmail.com', 'AI Researcher', 'RV', '#D97706')" class="w-full flex items-center gap-3 p-3 rounded-xl border cn-border cn-hover text-left transition-colors">
+            <div class="w-9 h-9 rounded-full bg-amber-600 text-white font-bold text-sm flex items-center justify-center shrink-0">RV</div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold cn-text-primary truncate">Rohan Verma</p>
+              <p class="text-xs cn-text-muted truncate">rohan.verma@gmail.com • AI Researcher</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="pt-3 border-t cn-border">
+          <p class="text-xs font-semibold cn-text-secondary mb-2">Or sign in with your own Gmail</p>
+          <form onsubmit="handleCustomGoogleLogin(event)" class="space-y-2.5">
+            <input id="customGmailInput" type="email" required placeholder="yourname@gmail.com" class="w-full h-10 px-3.5 rounded-xl cn-input text-sm" />
+            <input id="customRoleInput" type="text" placeholder="Your Role (e.g. HR Partner, Senior Designer)" class="w-full h-10 px-3.5 rounded-xl cn-input text-sm" />
+            <button type="submit" class="w-full h-10 rounded-full cn-btn-primary font-semibold text-sm transition-colors">
+              Continue with Gmail
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CREATE POST MODAL ==================== -->
+  <div id="createPostModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="cn-card border rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b cn-border">
+        <h2 class="font-display text-lg font-bold cn-text-primary">Create a Post</h2>
+        <button onclick="closeCreatePostModal()" class="w-8 h-8 rounded-full flex items-center justify-center cn-subtle cn-text-muted hover:cn-text-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="createPostForm" onsubmit="handleCreatePost(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold cn-text-muted mb-1">Community</label>
+            <select id="postCommunitySelect" required class="w-full h-10 px-3 rounded-xl cn-input text-sm font-medium"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold cn-text-muted mb-1">Topic Flair</label>
+            <select id="postFlairSelect" required class="w-full h-10 px-3 rounded-xl cn-input text-sm font-medium">
+              <option value="AI & Jobs">AI &amp; Jobs</option>
+              <option value="Company Culture">Company Culture</option>
+              <option value="Salary & Offers">Salary &amp; Offers</option>
+              <option value="Career Journey">Career Journey</option>
+              <option value="Workplace Advice">Workplace Advice</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabs: Text / Link / Image URL -->
+        <div class="flex border-b cn-border">
+          <button type="button" id="tabTextPost" onclick="switchPostType('text')" class="flex-1 py-2.5 text-sm font-semibold border-b-2 transition-colors">Text Post</button>
+          <button type="button" id="tabLinkPost" onclick="switchPostType('link')" class="flex-1 py-2.5 text-sm font-semibold border-b-2 transition-colors">Link Post</button>
+          <button type="button" id="tabImagePost" onclick="switchPostType('image')" class="flex-1 py-2.5 text-sm font-semibold border-b-2 transition-colors">Image URL</button>
+        </div>
+
+        <div>
+          <input id="postTitleInput" type="text" required maxlength="220" placeholder="Title of your discussion..." class="w-full h-11 px-3.5 rounded-xl cn-input text-sm" />
+        </div>
+
+        <div id="postLinkContainer" class="hidden">
+          <input id="postLinkInput" type="url" placeholder="https://example.com/article-or-report" class="w-full h-11 px-3.5 rounded-xl cn-input text-sm" />
+        </div>
+
+        <div id="postImageContainer" class="hidden">
+          <input id="postImageInput" type="url" placeholder="https://images.unsplash.com/..." class="w-full h-11 px-3.5 rounded-xl cn-input text-sm" />
+        </div>
+
+        <div>
+          <textarea id="postBodyInput" rows="5" required placeholder="Share context, numbers, or your workplace experience..." class="w-full p-3.5 rounded-xl cn-input text-sm resize-y"></textarea>
+        </div>
+
+        <label class="flex items-center justify-between p-3 rounded-xl cn-subtle cursor-pointer">
+          <div>
+            <p class="text-sm font-semibold cn-text-primary">Post Anonymously</p>
+            <p class="text-xs cn-text-muted">Masks your handle as <span class="font-mono cn-brand-text">u/Verified_Crew</span></p>
+          </div>
+          <input id="postAnonToggle" type="checkbox" class="w-4 h-4 rounded cursor-pointer" style="accent-color: var(--brand-primary);" />
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCreatePostModal()" class="px-4 h-10 rounded-full text-sm font-semibold cn-text-secondary cn-hover">Cancel</button>
+          <button type="submit" class="px-6 h-10 rounded-full cn-btn-primary text-sm font-bold shadow-sm transition-colors">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CREATE COMMUNITY MODAL ==================== -->
+  <div id="createCommunityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="cn-card border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b cn-border">
+        <h2 class="font-display text-lg font-bold cn-text-primary">Create a Community</h2>
+        <button onclick="closeCreateCommunityModal()" class="w-8 h-8 rounded-full flex items-center justify-center cn-subtle cn-text-muted hover:cn-text-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateCommunity(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold cn-text-muted mb-1">Community Name</label>
+          <div class="flex items-center rounded-xl cn-subtle border cn-border overflow-hidden">
+            <span class="pl-3.5 pr-1 text-sm font-bold cn-brand-text">c/</span>
+            <input id="commNameInput" type="text" required pattern="[A-Za-z0-9_]{3,24}" placeholder="RemoteFounders" class="w-full h-10 pr-3 bg-transparent text-sm cn-text-primary focus:outline-none" />
+          </div>
+          <p class="text-[11px] cn-text-muted mt-1">3–24 characters, letters, numbers, or underscores.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold cn-text-muted mb-1">Category</label>
+            <select id="commCategoryInput" class="w-full h-10 px-3 rounded-xl cn-input text-sm">
+              <option value="Tech & AI">Tech &amp; AI</option>
+              <option value="Careers">Careers</option>
+              <option value="Culture">Culture</option>
+              <option value="Finance & Comp">Finance &amp; Comp</option>
+              <option value="Startups">Startups</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold cn-text-muted mb-1">Accent Color</label>
+            <input id="commColorInput" type="color" value="#0D9488" class="w-full h-10 p-1 rounded-xl cn-input cursor-pointer" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold cn-text-muted mb-1">Short Description</label>
+          <textarea id="commDescInput" rows="3" required placeholder="What will professionals discuss in this community?" class="w-full p-3 rounded-xl cn-input text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeCreateCommunityModal()" class="px-4 h-10 rounded-full text-sm font-semibold cn-text-secondary cn-hover">Cancel</button>
+          <button type="submit" class="px-5 h-10 rounded-full cn-btn-primary text-sm font-bold transition-colors">Create c/Community</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. INITIAL 2026 PROFESSIONAL DEMO DATA
+       ========================================================================= */
+    const STORAGE_KEY = 'crewnest_state_v1';
+
+    const FLAIR_STYLES = {
+      'AI & Jobs': 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300',
+      'Company Culture': 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+      'Salary & Offers': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+      'Career Journey': 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300',
+      'Workplace Advice': 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300'
+    };
+
+    const ALL_FLAIRS = ['All', 'AI & Jobs', 'Company Culture', 'Salary & Offers', 'Career Journey', 'Workplace Advice'];
+
+    function getDefaultState() {
+      const now = Date.now();
+      const hr = 3600 * 1000;
+      return {
+        theme: 'light',
+        palette: 'teal-amber',
+        currentUser: null,
+        joinedCommunities: ['AIatWork', 'TechCareers', 'CompanyCulture'],
+        savedPostIds: [],
+        userVotes: {},
+        communities: [
+          {
+            id: 'AIatWork',
+            name: 'AIatWork',
+            category: 'Tech & AI',
+            description: 'Real-world AI workflows, coding agents, automation impact on hiring, and how teams are adapting in 2026.',
+            members: 184200,
+            online: 2410,
+            color: '#0D9488',
+            icon: '🤖',
+            rules: [
+              'Share concrete workflows, metrics, or lived workplace experiences.',
+              'No generic AI hype threads or affiliate tool spam.',
+              'Tech and non-tech professionals equally welcome.'
+            ]
+          },
+          {
+            id: 'CompanyCulture',
+            name: 'CompanyCulture',
+            category: 'Culture',
+            description: 'Candid conversations on RTO mandates, leadership transparency, burnout, and spotting healthy workplaces.',
+            members: 112600,
+            online: 1180,
+            color: '#D97706',
+            icon: '🏢',
+            rules: [
+              'Never doxx individual managers or coworkers.',
+              'Use the Anonymous toggle for sensitive workplace disclosures.',
+              'Keep advice actionable and empathetic.'
+            ]
+          },
+          {
+            id: 'SalaryAndOffers',
+            name: 'SalaryAndOffers',
+            category: 'Finance & Comp',
+            description: 'Transparent compensation breakdowns, offer comparisons, equity/ESOP valuation, and negotiation playbooks.',
+            members: 146800,
+            online: 1620,
+            color: '#059669',
+            icon: '💰',
+            rules: [
+              'Always include YOE, location, and fixed vs variable/ESOP split.',
+              'No shaming junior or mid-level compensation numbers.'
+            ]
+          },
+          {
+            id: 'CareerJourney',
+            name: 'CareerJourney',
+            category: 'Careers',
+            description: 'Career pivots, domain switches, sabbaticals, promotions, and honest retrospectives from working professionals.',
+            members: 91400,
+            online: 740,
+            color: '#0284C7',
+            icon: '🧭',
+            rules: [
+              'Include actionable steps others can learn from.',
+              'No paid coaching or course self-promotion.'
+            ]
+          },
+          {
+            id: 'TechCareers',
+            name: 'TechCareers',
+            category: 'Careers',
+            description: 'Engineering, product, design, and data career discussions—interview loops, leveling, and market realities.',
+            members: 205900,
+            online: 2890,
+            color: '#4F46E5',
+            icon: '💻',
+            rules: [
+              'Keep interview feedback constructive and specific.',
+              'Tag region/market when discussing hiring trends.'
+            ]
+          },
+          {
+            id: 'StartupLife',
+            name: 'StartupLife',
+            category: 'Startups',
+            description: 'Early-stage to Series C realities: founder interviews, equity math, wearing multiple hats, and hypergrowth.',
+            members: 68300,
+            online: 530,
+            color: '#E11D48',
+            icon: '🚀',
+            rules: [
+              'Share real lessons from startup trenches.',
+              'No stealth job-board spam.'
+            ]
+          }
+        ],
+        posts: [
+          {
+            id: 'post_1',
+            community: 'AIatWork',
+            author: 'vikram_staff',
+            authorRole: 'Staff Engineer',
+            title: "Our engineering team replaced 70% of boilerplate coding with AI agents—here's what actually changed in our hiring bar for juniors",
+            flair: 'AI & Jobs',
+            type: 'text',
+            link: '',
+            image: '',
+            body: "Over the past 8 months, our 90-person product engineering org standardized on autonomous coding agents for CRUD APIs, migrations, and unit test scaffolding.\n\nEveryone asks if we stopped hiring juniors. We didn't—but the interview rubric flipped completely. We no longer test syntax recall or rote LeetCode mediums. Instead, we give candidates a messy AI-generated PR with 3 subtle race conditions and a security flaw, and ask them to review, debug, and reason about system trade-offs.\n\nThe juniors thriving in 2026 are the ones who think like mini-architects and product owners, not syntax typists.",
+            score: 942,
+            createdAt: now - 2 * hr,
+            comments: [
+              {
+                id: 'c_101',
+                author: 'meera_em',
+                authorRole: 'Eng Manager',
+                body: "We just moved to a 'PR Review + Debugging' round too. It's shocking how many candidates can prompt an agent to build a dashboard in 10 minutes, but completely freeze when asked why the database query is doing a full table scan.",
+                score: 328,
+                createdAt: now - 1.6 * hr,
+                replies: [
+                  {
+                    id: 'c_102',
+                    author: 'kabir_dev26',
+                    authorRole: 'Junior SWE',
+                    body: "As a 2026 grad, thank you for sharing this. Most colleges still teach us to memorize algorithms instead of reading real production codebases and debugging.",
+                    score: 144,
+                    createdAt: now - 1.2 * hr,
+                    replies: [
+                      {
+                        id: 'c_103',
+                        author: 'vikram_staff',
+                        authorRole: 'Staff Engineer',
+                        body: "Best thing you can do right now: pick an open-source repo, read 20 merged PRs, and practice explaining why the author chose that design. You'll crush 2026 interviews.",
+                        score: 210,
+                        createdAt: now - 0.8 * hr,
+                        replies: []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                id: 'c_104',
+                author: 'ananya_arch',
+                authorRole: 'Principal Architect',
+                body: "100% agree. Code generation is cheap now; code verification, observability, and domain modeling are where the real leverage lives.",
+                score: 175,
+                createdAt: now - 1.1 * hr,
+                replies: []
+              }
+            ]
+          },
+          {
+            id: 'post_2',
+            community: 'CompanyCulture',
+            author: 'Verified_Crew',
+            authorRole: 'HR Partner',
+            title: "Management announced 4-day RTO citing 'spontaneous collaboration', yet all my teammates are in different time zones",
+            flair: 'Company Culture',
+            type: 'text',
+            link: '',
+            image: '',
+            body: "Got the email this morning: starting next month, 4 days/week in office is mandatory and badge swipes will be audited by leadership.\n\nHere's the absurdity: I sit in our Bengaluru office, my manager is in London, my designer is in Pune, and my engineers are in Austin. I literally commute 90 minutes each way just to sit in a glass phone booth on Zoom calls all day.\n\nWhen we asked about this in the Q&A, leadership just repeated 'culture and spontaneous collaboration.' Anyone else dealing with this?",
+            score: 814,
+            createdAt: now - 4.5 * hr,
+            comments: [
+              {
+                id: 'c_201',
+                author: 'siddharth_pm',
+                authorRole: 'Product Manager',
+                body: "Ah yes, 'coffee-badging' season is back. Half my floor shows up at 10:30 AM, grabs a coffee, takes one Zoom call, and leaves at 1:30 PM to beat traffic.",
+                score: 392,
+                createdAt: now - 3.8 * hr,
+                replies: [
+                  {
+                    id: 'c_202',
+                    author: 'neha_ops',
+                    authorRole: 'People Ops',
+                    body: "Quiet truth: blanket RTO for distributed teams is almost always about commercial real estate leases or encouraging voluntary attrition without paying severance.",
+                    score: 256,
+                    createdAt: now - 3.1 * hr,
+                    replies: []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'post_3',
+            community: 'SalaryAndOffers',
+            author: 'arjun_builds',
+            authorRole: 'Senior SWE',
+            title: "Negotiated a 35% hike moving from a legacy IT firm to a Series B AI startup (Bengaluru / Remote)—exact breakdown & lessons",
+            flair: 'Salary & Offers',
+            type: 'text',
+            link: '',
+            image: '',
+            body: "Sharing real numbers to help folks negotiating in 2026:\n• Previous (Legacy IT, 5.5 YOE): 22 LPA fixed + 2L variable\n• Initial Startup Offer: 27 LPA fixed + 6L/yr ESOPs\n• Final Negotiated Offer: 30 LPA fixed + 2L signing bonus + 6L/yr ESOPs (Hybrid/Remote flexible)\n\nWhat actually worked:\n1. I didn't anchor on my current CTC—I shared market bands for distributed systems + AI infra.\n2. Having one competing verbal offer gave me calm leverage.\n3. I asked for a signing bonus instead of pushing base past their band ceiling, which got approved in 24 hours.",
+            score: 726,
+            createdAt: now - 7 * hr,
+            comments: [
+              {
+                id: 'c_301',
+                author: 'tanvi_recruiter',
+                authorRole: 'Tech Recruiter',
+                body: "Asking for a signing bonus when base hits the band ceiling is a pro move. Hiring managers almost always have separate budget for one-time sign-on bonuses.",
+                score: 241,
+                createdAt: now - 6 * hr,
+                replies: [
+                  {
+                    id: 'c_302',
+                    author: 'arjun_builds',
+                    authorRole: 'Senior SWE',
+                    body: "Exactly! The recruiter literally thanked me for making it easy to get CFO sign-off.",
+                    score: 118,
+                    createdAt: now - 5.2 * hr,
+                    replies: []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'post_4',
+            community: 'CareerJourney',
+            author: 'divya_pm',
+            authorRole: 'AI Product Manager',
+            title: "Switched from QA Automation to AI Product Management at 31 without an MBA—AMA about the transition",
+            flair: 'Career Journey',
+            type: 'text',
+            link: '',
+            image: '',
+            body: "Spent 7 years in QA Automation and felt completely boxed in. Everyone told me I needed a top-tier MBA to break into PM.\n\nInstead, I spent 9 months doing three things inside my existing company: (1) volunteered to own LLM evaluation datasets and hallucination metrics—which is basically QA on steroids, (2) shadowed customer discovery calls with our PMs, and (3) wrote a 2-page PRD for an internal AI copilot feature that shipped.\n\nLast month I officially transitioned to AI Product Manager with a 20% bump. Happy to answer any questions!",
+            score: 1085,
+            createdAt: now - 11 * hr,
+            comments: [
+              {
+                id: 'c_401',
+                author: 'rohit_qa',
+                authorRole: 'SDET Lead',
+                body: "Owning LLM evals as a bridge from QA to AI PM is brilliant. Did you take any specific certifications or was internal proof-of-work enough?",
+                score: 194,
+                createdAt: now - 9.5 * hr,
+                replies: [
+                  {
+                    id: 'c_402',
+                    author: 'divya_pm',
+                    authorRole: 'AI Product Manager',
+                    body: "Zero paid certifications! Internal proof-of-work + building a small eval harness on weekends carried 95% of the weight.",
+                    score: 278,
+                    createdAt: now - 8.8 * hr,
+                    replies: []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'post_5',
+            community: 'TechCareers',
+            author: 'dev_karthik',
+            authorRole: 'Staff Engineer',
+            title: "Unpopular opinion: Ghost jobs and 6-round take-home interview loops are burning out senior talent more than layoffs",
+            flair: 'Workplace Advice',
+            type: 'text',
+            link: '',
+            image: '',
+            body: "Just finished a 5-week interview marathon: recruiter screen, coding round, 12-hour 'weekend' take-home assignment, architecture deep-dive, HM chat, and VP culture fit. Only to get an automated email saying 'the role has been paused due to shifting priorities.'\n\nCompanies complain they can't find strong senior engineers, yet treat candidates' time like it's free. I've started declining any unpaid take-home that takes more than 2 hours.",
+            score: 864,
+            createdAt: now - 15 * hr,
+            comments: [
+              {
+                id: 'c_501',
+                author: 'simran_design',
+                authorRole: 'Lead Designer',
+                body: "Same in Product Design. Companies ask for a full 4-screen redesign of their actual product as a 'design challenge' and then ghost you. Always ask if the assignment is paid or swap it for a live portfolio walkthrough.",
+                score: 312,
+                createdAt: now - 13.5 * hr,
+                replies: []
+              }
+            ]
+          },
+          {
+            id: 'post_6',
+            community: 'StartupLife',
+            author: 'nikhil_founders',
+            authorRole: 'Founding Eng',
+            title: "How do you spot fake 'family culture' red flags during the final founder round?",
+            flair: 'Company Culture',
+            type: 'text',
+            link: '',
+            image: '',
+            body: "I'm interviewing with two Series A startups right now. Both founders talk a lot about 'high ownership' and 'we're like a family here.'\n\nI love fast-paced startups, I just don't want chaotic 14-hour days caused by zero roadmap discipline. What specific questions do you ask founders in the final round to separate healthy intensity from toxic chaos?",
+            score: 548,
+            createdAt: now - 19 * hr,
+            comments: [
+              {
+                id: 'c_601',
+                author: 'kunal_vp',
+                authorRole: 'VP Product',
+                body: "Ask: 'Tell me about a time you had to say NO to a big customer or investor to protect the team's focus.' If they can't give a concrete example, expect constant weekend fire drills.",
+                score: 267,
+                createdAt: now - 17 * hr,
+                replies: [
+                  {
+                    id: 'c_602',
+                    author: 'nikhil_founders',
+                    authorRole: 'Founding Eng',
+                    body: "Stealing this question word-for-word for tomorrow's call. Thank you!",
+                    score: 89,
+                    createdAt: now - 16 * hr,
+                    replies: []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'post_7',
+            community: 'AIatWork',
+            author: 'shreya_revops',
+            authorRole: 'RevOps Lead',
+            title: "Non-tech professionals: Which AI workflows actually save you 5+ hours a week without creating cleanup work?",
+            flair: 'AI & Jobs',
+            type: 'text',
+            link: '',
+            image: '',
+            body: "Half the AI tools I tried last year created more editing work than they saved. Here are the only 2 workflows that stuck for me in Operations:\n1. Automated call-to-CRM structured extraction: pulling next steps, budget blockers, and renewal dates into clean fields.\n2. First-pass vendor contract redline checks against our internal legal playbook.\n\nWhat's genuinely working for folks in Finance, Marketing, HR, or Supply Chain?",
+            score: 639,
+            createdAt: now - 24 * hr,
+            comments: [
+              {
+                id: 'c_701',
+                author: 'amit_fpa',
+                authorRole: 'FP&A Manager',
+                body: "Board deck variance narratives! Feeding anonymized Q-o-Q P&L tables to draft the first 80% of executive commentary saves me 4 hours every month-end close.",
+                score: 184,
+                createdAt: now - 22 * hr,
+                replies: []
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    /* =========================================================================
+       2. STATE & PERSISTENCE
+       ========================================================================= */
+    let state = loadState();
+
+    const ui = {
+      view: 'feed', // 'feed' | 'community' | 'post' | 'profile'
+      feedTab: 'home', // 'home' | 'popular' | 'explore' | 'saved'
+      activeCommunity: null,
+      activePostId: null,
+      sortBy: 'hot',
+      flairFilter: 'All',
+      searchQuery: '',
+      commentSort: 'best',
+      profileTab: 'posts',
+      authMode: 'login',
+      postType: 'text',
+      collapsedComments: new Set(),
+      activeReplyBoxId: null,
+      userMenuOpen: false,
+      openRuleIdx: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.posts) && Array.isArray(parsed.communities)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('State load fallback', e);
+      }
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('State save error', e);
+      }
+    }
+
+    function resetDemoData() {
+      const keepTheme = state.theme;
+      const keepPalette = state.palette;
+      state = getDefaultState();
+      state.theme = keepTheme;
+      state.palette = keepPalette;
+      saveState();
+      ui.view = 'feed';
+      ui.feedTab = 'home';
+      ui.activeCommunity = null;
+      ui.activePostId = null;
+      ui.searchQuery = '';
+      ui.flairFilter = 'All';
+      ui.userMenuOpen = false;
+      document.getElementById('globalSearchInput').value = '';
+      applyThemeAndPalette();
+      renderAll();
+      showToast('Demo data reset to defaults.');
+    }
+
+    /* =========================================================================
+       3. THEME & PALETTE SWITCHING
+       ========================================================================= */
+    function applyThemeAndPalette() {
+      const html = document.documentElement;
+      html.setAttribute('data-palette', state.palette || 'teal-amber');
+
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        html.classList.remove('light');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+      }
+
+      // Update palette checkmarks
+      ['teal-amber', 'indigo-coral', 'forest-gold'].forEach(p => {
+        const el = document.getElementById(`check-${p}`);
+        if (el) el.classList.toggle('hidden', p !== state.palette);
+      });
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyThemeAndPalette();
+    }
+
+    function setPalette(paletteId) {
+      state.palette = paletteId;
+      saveState();
+      applyThemeAndPalette();
+      togglePaletteMenu(false);
+      const labels = {
+        'teal-amber': 'Teal & Amber',
+        'indigo-coral': 'Indigo & Coral',
+        'forest-gold': 'Forest & Gold'
+      };
+      showToast(`Switched theme to ${labels[paletteId]}`);
+    }
+
+    function togglePaletteMenu(force) {
+      const dd = document.getElementById('paletteDropdown');
+      const open = typeof force === 'boolean' ? force : dd.classList.contains('hidden');
+      dd.classList.toggle('hidden', !open);
+      if (open) toggleNotifMenu(false);
+    }
+
+    function toggleNotifMenu(force) {
+      const dd = document.getElementById('notifDropdown');
+      if (!dd) return;
+      const open = typeof force === 'boolean' ? force : dd.classList.contains('hidden');
+      dd.classList.toggle('hidden', !open);
+      if (open) togglePaletteMenu(false);
+    }
+
+    /* =========================================================================
+       4. UTILITIES
+       ========================================================================= */
+    function formatNumber(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+      return String(num);
+    }
+
+    function timeAgo(timestamp) {
+      const diffSec = Math.max(1, Math.floor((Date.now() - timestamp) / 1000));
+      if (diffSec < 60) return 'just now';
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return `${days}d ago`;
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function countAllComments(comments) {
+      if (!Array.isArray(comments)) return 0;
+      return comments.reduce((acc, c) => acc + 1 + countAllComments(c.replies || []), 0);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast-enter px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 whitespace-nowrap';
+      el.style.backgroundColor = 'var(--text-primary)';
+      el.style.color = 'var(--bg-card)';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full" style="background-color: var(--brand-primary);"></span><span>${escapeHTML(message)}</span>`;
+      container.innerHTML = '';
+      container.appendChild(el);
+      setTimeout(() => {
+        if (container.contains(el)) el.remove();
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Link copied to clipboard!');
+      } catch (e) {
+        showToast('Link ready to share!');
+      }
+    }
+
+    function toggleMobileSidebar(force) {
+      const sidebar = document.getElementById('leftSidebar');
+      const backdrop = document.getElementById('mobileSidebarBackdrop');
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+      const open = typeof force === 'boolean' ? force : isClosed;
+      sidebar.classList.toggle('-translate-x-full', !open);
+      backdrop.classList.toggle('hidden', !open);
+    }
+
+    /* =========================================================================
+       5. AUTHENTICATION FLOW
+       ========================================================================= */
+    function openAuthModal(mode = 'login') {
+      ui.authMode = mode;
+      updateAuthModalUI();
+      hideGoogleChooser();
+      const modal = document.getElementById('authModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleAuthMode() {
+      ui.authMode = ui.authMode === 'login' ? 'signup' : 'login';
+      updateAuthModalUI();
+    }
+
+    function updateAuthModalUI() {
+      const isSignUp = ui.authMode === 'signup';
+      document.getElementById('authModalTitle').textContent = isSignUp ? 'Sign Up' : 'Log In';
+      document.getElementById('authSubmitBtn').textContent = isSignUp ? 'Create Account' : 'Log In';
+      document.getElementById('authToggleText').textContent = isSignUp ? 'Already on CrewNest?' : 'New to CrewNest?';
+      document.getElementById('authToggleBtn').textContent = isSignUp ? 'Log In' : 'Sign Up';
+      document.getElementById('signUpExtraFields').classList.toggle('hidden', !isSignUp);
+    }
+
+    function showGoogleChooser() {
+      document.getElementById('authStepMain').classList.add('hidden');
+      document.getElementById('authStepGoogle').classList.remove('hidden');
+    }
+
+    function hideGoogleChooser() {
+      document.getElementById('authStepGoogle').classList.add('hidden');
+      document.getElementById('authStepMain').classList.remove('hidden');
+    }
+
+    function loginWithDemoGoogle(username, email, role, initials, color) {
+      state.currentUser = {
+        username,
+        email,
+        role,
+        initials,
+        color,
+        karma: 1680,
+        authProvider: 'Google (Gmail)'
+      };
+      saveState();
+      closeAuthModal();
+      renderAll();
+      showToast(`Signed in via Gmail as u/${username}`);
+    }
+
+    function handleCustomGoogleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('customGmailInput').value.trim();
+      const role = document.getElementById('customRoleInput').value.trim() || 'Working Professional';
+      if (!email) return;
+      const baseName = email.split('@')[0].replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase();
+      const initials = baseName.slice(0, 2).toUpperCase();
+      loginWithDemoGoogle(baseName, email, role, initials, '#0D9488');
+    }
+
+    function handleEmailAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      const usernameInput = document.getElementById('authUsername').value.trim();
+      const roleInput = document.getElementById('authRole').value.trim();
+      const username = usernameInput || email.split('@')[0].replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase();
+      const role = roleInput || 'Industry Professional';
+      const initials = username.slice(0, 2).toUpperCase();
+
+      state.currentUser = {
+        username,
+        email,
+        role,
+        initials,
+        color: '#4F46E5',
+        karma: 150,
+        authProvider: 'Email'
+      };
+      saveState();
+      closeAuthModal();
+      renderAll();
+      showToast(`Welcome to CrewNest, u/${username}!`);
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      ui.userMenuOpen = false;
+      if (ui.view === 'profile' || ui.feedTab === 'saved') {
+        ui.view = 'feed';
+        ui.feedTab = 'home';
+      }
+      saveState();
+      renderAll();
+      showToast('Logged out of CrewNest.');
+    }
+
+    function requireAuth(cb) {
+      if (!state.currentUser) {
+        openAuthModal('login');
+        showToast('Sign in with Gmail to participate!');
+        return false;
+      }
+      if (typeof cb === 'function') cb();
+      return true;
+    }
+
+    /* =========================================================================
+       6. NAVIGATION & LIVE SEARCH
+       ========================================================================= */
+    function navigateHome() {
+      ui.view = 'feed';
+      ui.feedTab = 'home';
+      ui.activeCommunity = null;
+      ui.activePostId = null;
+      toggleMobileSidebar(false);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateFeedTab(tab) {
+      if (tab === 'saved' && !state.currentUser) {
+        openAuthModal('login');
+        return;
+      }
+      ui.view = 'feed';
+      ui.feedTab = tab;
+      ui.activeCommunity = null;
+      ui.activePostId = null;
+      toggleMobileSidebar(false);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateCommunity(commId) {
+      ui.view = 'community';
+      ui.activeCommunity = commId;
+      ui.activePostId = null;
+      ui.flairFilter = 'All';
+      ui.openRuleIdx = 0;
+      document.getElementById('searchDropdown').classList.add('hidden');
+      toggleMobileSidebar(false);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigatePost(postId) {
+      ui.view = 'post';
+      ui.activePostId = postId;
+      ui.activeReplyBoxId = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateProfile(tab = 'posts') {
+      if (!state.currentUser) {
+        openAuthModal('login');
+        return;
+      }
+      ui.view = 'profile';
+      ui.profileTab = tab;
+      ui.userMenuOpen = false;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      ui.searchQuery = val.trim();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !ui.searchQuery);
+      renderSearchDropdown();
+      if (ui.view === 'post' || ui.view === 'profile') {
+        ui.view = 'feed';
+      }
+      renderMainContent();
+    }
+
+    function renderSearchDropdown() {
+      const dd = document.getElementById('searchDropdown');
+      if (!ui.searchQuery) {
+        dd.classList.add('hidden');
+        return;
+      }
+      const q = ui.searchQuery.toLowerCase();
+      const matchedComms = state.communities.filter(c =>
+        c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q)
+      );
+      if (!matchedComms.length) {
+        dd.classList.add('hidden');
+        return;
+      }
+      dd.innerHTML = `
+        <div class="p-2">
+          <p class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider cn-text-muted">Communities</p>
+          ${matchedComms.slice(0, 4).map(c => `
+            <button onclick="navigateCommunity('${c.id}')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl cn-hover text-left transition-colors">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center text-sm shrink-0" style="background-color: ${c.color}20">${c.icon}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold cn-text-primary">c/${escapeHTML(c.name)}</p>
+                <p class="text-[11px] cn-text-muted truncate">${formatNumber(c.members)} members</p>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      dd.classList.remove('hidden');
+    }
+
+    function clearSearch() {
+      ui.searchQuery = '';
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('searchDropdown').classList.add('hidden');
+      renderMainContent();
+    }
+
+    function setSort(sortBy) {
+      ui.sortBy = sortBy;
+      renderMainContent();
+    }
+
+    function setFlairFilter(flair) {
+      ui.flairFilter = flair;
+      renderMainContent();
+    }
+
+    /* =========================================================================
+       7. INTERACTIVE ACTIONS
+       ========================================================================= */
+    function toggleJoinCommunity(commId, e) {
+      if (e) e.stopPropagation();
+      const comm = state.communities.find(c => c.id === commId);
+      if (!comm) return;
+      const idx = state.joinedCommunities.indexOf(commId);
+      if (idx > -1) {
+        state.joinedCommunities.splice(idx, 1);
+        comm.members = Math.max(1, comm.members - 1);
+        showToast(`Left c/${comm.name}`);
+      } else {
+        state.joinedCommunities.push(commId);
+        comm.members += 1;
+        showToast(`Joined c/${comm.name}!`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function votePost(postId, dir, e) {
+      if (e) e.stopPropagation();
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const prev = state.userVotes[postId] || 0;
+      let delta = 0;
+      if (prev === dir) {
+        delete state.userVotes[postId];
+        delta = -dir;
+      } else {
+        state.userVotes[postId] = dir;
+        delta = dir - prev;
+      }
+      post.score += delta;
+      if (state.currentUser) {
+        state.currentUser.karma = Math.max(0, state.currentUser.karma + delta);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleSavePost(postId, e) {
+      if (e) e.stopPropagation();
+      if (!requireAuth()) return;
+      const idx = state.savedPostIds.indexOf(postId);
+      if (idx > -1) {
+        state.savedPostIds.splice(idx, 1);
+        showToast('Removed from Saved posts');
+      } else {
+        state.savedPostIds.push(postId);
+        showToast('Saved to your profile');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function sharePost(postId, e) {
+      if (e) e.stopPropagation();
+      const url = `${window.location.origin}${window.location.pathname}#post/${postId}`;
+      copyTextToClipboard(url);
+    }
+
+    // Create Post Modal
+    function openCreatePostModal(preselectComm) {
+      if (!requireAuth()) return;
+      const select = document.getElementById('postCommunitySelect');
+      select.innerHTML = state.communities
+        .map(c => `<option value="${c.id}">c/${escapeHTML(c.name)}</option>`)
+        .join('');
+      document.getElementById('createPostForm').reset();
+      if (preselectComm) select.value = preselectComm;
+      else if (ui.activeCommunity) select.value = ui.activeCommunity;
+      switchPostType('text');
+      const modal = document.getElementById('createPostModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCreatePostModal() {
+      const modal = document.getElementById('createPostModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchPostType(type) {
+      ui.postType = type;
+      const tabs = [
+        { id: 'tabTextPost', key: 'text' },
+        { id: 'tabLinkPost', key: 'link' },
+        { id: 'tabImagePost', key: 'image' }
+      ];
+      tabs.forEach(t => {
+        const el = document.getElementById(t.id);
+        if (t.key === type) {
+          el.style.borderColor = 'var(--brand-primary)';
+          el.style.color = 'var(--brand-primary)';
+        } else {
+          el.style.borderColor = 'transparent';
+          el.style.color = 'var(--text-muted)';
+        }
+      });
+      document.getElementById('postLinkContainer').classList.toggle('hidden', type !== 'link');
+      document.getElementById('postImageContainer').classList.toggle('hidden', type !== 'image');
+    }
+
+    function handleCreatePost(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+      const community = document.getElementById('postCommunitySelect').value;
+      const flair = document.getElementById('postFlairSelect').value;
+      const title = document.getElementById('postTitleInput').value.trim();
+      const body = document.getElementById('postBodyInput').value.trim();
+      const link = ui.postType === 'link' ? document.getElementById('postLinkInput').value.trim() : '';
+      const image = ui.postType === 'image' ? document.getElementById('postImageInput').value.trim() : '';
+      const isAnon = document.getElementById('postAnonToggle').checked;
+
+      if (!title || !body) return;
+
+      const newPost = {
+        id: 'post_' + Date.now(),
+        community,
+        author: isAnon ? 'Verified_Crew' : state.currentUser.username,
+        authorRole: isAnon ? 'Verified Pro' : state.currentUser.role,
+        title,
+        flair,
+        type: ui.postType,
+        link,
+        image,
+        body,
+        score: 1,
+        createdAt: Date.now(),
+        comments: []
+      };
+
+      state.posts.unshift(newPost);
+      state.userVotes[newPost.id] = 1;
+      state.currentUser.karma += 1;
+      saveState();
+      closeCreatePostModal();
+      navigatePost(newPost.id);
+      showToast(`Published to c/${community}!`);
+    }
+
+    // Create Community Modal
+    function openCreateCommunityModal() {
+      if (!requireAuth()) return;
+      document.getElementById('commNameInput').value = '';
+      document.getElementById('commDescInput').value = '';
+      const modal = document.getElementById('createCommunityModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCreateCommunityModal() {
+      const modal = document.getElementById('createCommunityModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleCreateCommunity(e) {
+      e.preventDefault();
+      const rawName = document.getElementById('commNameInput').value.trim();
+      const category = document.getElementById('commCategoryInput').value;
+      const color = document.getElementById('commColorInput').value || '#0D9488';
+      const desc = document.getElementById('commDescInput').value.trim();
+      if (!rawName || !desc) return;
+
+      if (state.communities.some(c => c.id.toLowerCase() === rawName.toLowerCase())) {
+        showToast(`c/${rawName} already exists!`);
+        return;
+      }
+
+      const newComm = {
+        id: rawName,
+        name: rawName,
+        category,
+        description: desc,
+        members: 1,
+        online: 1,
+        color,
+        icon: '💬',
+        rules: [
+          'Keep discussions constructive and relevant to working professionals.',
+          'Respect confidentiality and avoid personal attacks.'
+        ]
+      };
+
+      state.communities.push(newComm);
+      state.joinedCommunities.push(newComm.id);
+      saveState();
+      closeCreateCommunityModal();
+      navigateCommunity(newComm.id);
+      showToast(`Created c/${newComm.name}!`);
+    }
+
+    // Nested Comments
+    function findCommentById(comments, id) {
+      for (const c of comments) {
+        if (c.id === id) return c;
+        if (c.replies && c.replies.length) {
+          const found = findCommentById(c.replies, id);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function handleAddTopComment(e, postId) {
+      e.preventDefault();
+      if (!requireAuth()) return;
+      const input = document.getElementById('topCommentInput');
+      const body = input.value.trim();
+      if (!body) return;
+
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const newComment = {
+        id: 'c_' + Date.now(),
+        author: state.currentUser.username,
+        authorRole: state.currentUser.role,
+        body,
+        score: 1,
+        createdAt: Date.now(),
+        replies: []
+      };
+
+      post.comments.unshift(newComment);
+      state.userVotes[newComment.id] = 1;
+      state.currentUser.karma += 1;
+      input.value = '';
+      saveState();
+      renderMainContent();
+      renderNavAuth();
+      showToast('Comment posted!');
+    }
+
+    function openInlineReply(commentId) {
+      if (!requireAuth()) return;
+      ui.activeReplyBoxId = ui.activeReplyBoxId === commentId ? null : commentId;
+      renderMainContent();
+    }
+
+    function handleAddNestedReply(e, postId, parentCommentId) {
+      e.preventDefault();
+      if (!requireAuth()) return;
+      const input = document.getElementById(`replyInput_${parentCommentId}`);
+      const body = input ? input.value.trim() : '';
+      if (!body) return;
+
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const parent = findCommentById(post.comments, parentCommentId);
+      if (!parent) return;
+
+      const newReply = {
+        id: 'c_' + Date.now(),
+        author: state.currentUser.username,
+        authorRole: state.currentUser.role,
+        body,
+        score: 1,
+        createdAt: Date.now(),
+        replies: []
+      };
+
+      parent.replies = parent.replies || [];
+      parent.replies.unshift(newReply);
+      state.userVotes[newReply.id] = 1;
+      state.currentUser.karma += 1;
+      ui.activeReplyBoxId = null;
+      saveState();
+      renderMainContent();
+      renderNavAuth();
+      showToast('Reply added!');
+    }
+
+    function voteComment(postId, commentId, dir) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const comment = findCommentById(post.comments, commentId);
+      if (!comment) return;
+
+      const prev = state.userVotes[commentId] || 0;
+      let delta = 0;
+      if (prev === dir) {
+        delete state.userVotes[commentId];
+        delta = -dir;
+      } else {
+        state.userVotes[commentId] = dir;
+        delta = dir - prev;
+      }
+      comment.score += delta;
+      if (state.currentUser) {
+        state.currentUser.karma = Math.max(0, state.currentUser.karma + delta);
+      }
+      saveState();
+      renderMainContent();
+      renderNavAuth();
+    }
+
+    function toggleCollapseComment(commentId) {
+      if (ui.collapsedComments.has(commentId)) ui.collapsedComments.delete(commentId);
+      else ui.collapsedComments.add(commentId);
+      renderMainContent();
+    }
+
+    /* =========================================================================
+       8. RENDERING FUNCTIONS
+       ========================================================================= */
+    function renderAll() {
+      renderNavAuth();
+      renderLeftSidebar();
+      renderMainContent();
+      renderRightSidebar();
+    }
+
+    function renderNavAuth() {
+      const container = document.getElementById('navAuthContainer');
+      if (!state.currentUser) {
+        container.innerHTML = `
+          <button onclick="openAuthModal('login')" class="h-9 px-4 sm:px-5 rounded-full cn-btn-primary text-sm font-bold shadow-xs transition-colors">
+            Log In
+          </button>
+        `;
+      } else {
+        const u = state.currentUser;
+        container.innerHTML = `
+          <div class="relative">
+            <button onclick="toggleUserMenu()" class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full cn-hover border border-transparent hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+              <div class="w-7 h-7 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0" style="background-color: ${u.color}">${escapeHTML(u.initials)}</div>
+              <div class="hidden md:flex flex-col items-start leading-tight text-left">
+                <span class="text-xs font-bold cn-text-primary max-w-[100px] truncate">u/${escapeHTML(u.username)}</span>
+                <span class="text-[10px] cn-text-muted">${formatNumber(u.karma)} karma</span>
+              </div>
+              <svg class="w-3.5 h-3.5 cn-text-muted hidden sm:block" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            ${ui.userMenuOpen ? `
+              <div class="absolute right-0 mt-2 w-60 cn-card border rounded-2xl shadow-xl py-1.5 z-50">
+                <div class="px-3.5 py-2 border-b cn-border">
+                  <p class="text-xs font-bold cn-text-primary truncate">u/${escapeHTML(u.username)}</p>
+                  <p class="text-[11px] cn-text-muted truncate">${escapeHTML(u.email)}</p>
+                  <p class="text-[11px] cn-brand-text font-semibold mt-0.5 truncate">${escapeHTML(u.role)}</p>
+                </div>
+                <button onclick="navigateProfile('posts')" class="w-full px-3.5 py-2 text-left text-sm cn-hover flex items-center gap-2.5">
+                  <span>👤</span> View Profile
+                </button>
+                <button onclick="navigateProfile('saved')" class="w-full px-3.5 py-2 text-left text-sm cn-hover flex items-center gap-2.5">
+                  <span>🔖</span> Saved Posts (${state.savedPostIds.length})
+                </button>
+                <button onclick="resetDemoData()" class="w-full px-3.5 py-2 text-left text-sm cn-hover flex items-center gap-2.5">
+                  <span>🔄</span> Reset Demo Data
+                </button>
+                <hr class="my-1 cn-border" />
+                <button onclick="logoutUser()" class="w-full px-3.5 py-2 text-left text-sm text-rose-600 dark:text-rose-400 font-semibold cn-hover flex items-center gap-2.5">
+                  <span>🚪</span> Log Out
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+    }
+
+    function toggleUserMenu() {
+      ui.userMenuOpen = !ui.userMenuOpen;
+      renderNavAuth();
+    }
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+      if (ui.userMenuOpen && !e.target.closest('#navAuthContainer')) {
+        ui.userMenuOpen = false;
+        renderNavAuth();
+      }
+      if (!e.target.closest('#paletteMenuWrapper')) {
+        togglePaletteMenu(false);
+      }
+      if (!e.target.closest('#notifMenuWrapper')) {
+        toggleNotifMenu(false);
+      }
+      if (!e.target.closest('#searchWrapper')) {
+        document.getElementById('searchDropdown').classList.add('hidden');
+      }
+    });
+
+    function renderLeftSidebar() {
+      const feedsNav = document.getElementById('leftFeedsNav');
+      const isHome = ui.view === 'feed' && ui.feedTab === 'home';
+      const isPop = ui.view === 'feed' && ui.feedTab === 'popular';
+      const isExp = ui.view === 'feed' && ui.feedTab === 'explore';
+      const isSaved = ui.view === 'feed' && ui.feedTab === 'saved';
+
+      const navBtnClass = (active) =>
+        `w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-colors ${
+          active ? 'cn-brand-soft font-bold' : 'cn-text-secondary cn-hover font-medium'
+        }`;
+
+      feedsNav.innerHTML = `
+        <button onclick="navigateFeedTab('home')" class="${navBtnClass(isHome)}">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Home</span>
+        </button>
+        <button onclick="navigateFeedTab('popular')" class="${navBtnClass(isPop)}">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          <span>Popular</span>
+        </button>
+        <button onclick="navigateFeedTab('explore')" class="${navBtnClass(isExp)}">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          <span>Explore</span>
+        </button>
+        <button onclick="navigateFeedTab('saved')" class="${navBtnClass(isSaved)}">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+          <span>Saved Posts</span>
+        </button>
+      `;
+
+      const commNav = document.getElementById('leftCommunitiesNav');
+      commNav.innerHTML = state.communities.map(c => {
+        const active = ui.view === 'community' && ui.activeCommunity === c.id;
+        return `
+          <button onclick="navigateCommunity('${c.id}')" class="${navBtnClass(active)}">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0" style="background-color: ${c.color}20; color: ${c.color}">${c.icon}</span>
+            <span class="truncate">c/${escapeHTML(c.name)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMainContent() {
+      const main = document.getElementById('mainContent');
+      if (ui.view === 'post') renderPostDetailView(main);
+      else if (ui.view === 'profile') renderProfileView(main);
+      else renderFeedView(main);
+    }
+
+    function getFilteredPosts() {
+      let list = [...state.posts];
+
+      if (ui.view === 'community' && ui.activeCommunity) {
+        list = list.filter(p => p.community === ui.activeCommunity);
+      } else if (ui.feedTab === 'saved') {
+        list = list.filter(p => state.savedPostIds.includes(p.id));
+      }
+
+      if (ui.flairFilter && ui.flairFilter !== 'All') {
+        list = list.filter(p => p.flair === ui.flairFilter);
+      }
+
+      if (ui.searchQuery) {
+        const q = ui.searchQuery.toLowerCase();
+        list = list.filter(p =>
+          p.title.toLowerCase().includes(q) ||
+          p.body.toLowerCase().includes(q) ||
+          p.community.toLowerCase().includes(q) ||
+          p.flair.toLowerCase().includes(q) ||
+          p.author.toLowerCase().includes(q)
+        );
+      }
+
+      if (ui.sortBy === 'new') {
+        list.sort((a, b) => b.createdAt - a.createdAt);
+      } else if (ui.sortBy === 'top') {
+        list.sort((a, b) => b.score - a.score);
+      } else {
+        list.sort((a, b) => {
+          const ageA = (Date.now() - a.createdAt) / 3600000 + 2;
+          const ageB = (Date.now() - b.createdAt) / 3600000 + 2;
+          return (b.score / Math.pow(ageB, 0.8)) - (a.score / Math.pow(ageA, 0.8));
+        });
+      }
+
+      return list;
+    }
+
+    function renderFeedView(main) {
+      let headerHTML = '';
+
+      if (ui.view === 'community' && ui.activeCommunity) {
+        const comm = state.communities.find(c => c.id === ui.activeCommunity);
+        if (comm) {
+          const isJoined = state.joinedCommunities.includes(comm.id);
+          headerHTML = `
+            <div class="cn-card border rounded-2xl overflow-hidden mb-4 shadow-xs">
+              <div class="h-20 sm:h-24 w-full" style="background: linear-gradient(135deg, ${comm.color}, ${comm.color}99)"></div>
+              <div class="px-4 sm:px-5 pb-4">
+                <div class="flex flex-wrap items-end justify-between gap-3 -mt-6 mb-3">
+                  <div class="flex items-end gap-3">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl cn-card p-1 shadow-md">
+                      <div class="w-full h-full rounded-xl flex items-center justify-center text-2xl sm:text-3xl" style="background-color: ${comm.color}20">${comm.icon}</div>
+                    </div>
+                    <div class="pb-0.5">
+                      <h1 class="font-display text-xl sm:text-2xl font-extrabold cn-text-primary leading-tight">c/${escapeHTML(comm.name)}</h1>
+                      <p class="text-xs cn-text-muted font-medium">${formatNumber(comm.members)} members • <span class="text-emerald-500 font-semibold">● ${formatNumber(comm.online)} online</span></p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="openCreatePostModal('${comm.id}')" class="h-9 px-4 rounded-full border cn-border text-xs sm:text-sm font-semibold cn-hover transition-colors">
+                      + Create Post
+                    </button>
+                    <button onclick="toggleJoinCommunity('${comm.id}')" class="h-9 px-5 rounded-full text-xs sm:text-sm font-bold transition-colors ${isJoined ? 'border cn-border cn-text-primary cn-hover' : 'cn-btn-primary'}">
+                      ${isJoined ? 'Joined' : 'Join'}
+                    </button>
+                  </div>
+                </div>
+                <p class="text-sm cn-text-secondary">${escapeHTML(comm.description)}</p>
+              </div>
+            </div>
+          `;
+        }
+      } else if (ui.feedTab === 'explore') {
+        headerHTML = `
+          <div class="cn-card border rounded-2xl p-4 sm:p-5 mb-4">
+            <h1 class="font-display text-lg font-extrabold cn-text-primary mb-1">Explore Professional Communities</h1>
+            <p class="text-xs cn-text-muted mb-3">Discover spaces tailored to your industry, role, and career goals.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${state.communities.map(c => {
+                const isJoined = state.joinedCommunities.includes(c.id);
+                return `
+                  <div onclick="navigateCommunity('${c.id}')" class="p-3 rounded-xl cn-subtle border cn-border cursor-pointer cn-hover flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0" style="background-color: ${c.color}20">${c.icon}</span>
+                      <div class="min-w-0">
+                        <p class="text-xs font-bold cn-text-primary truncate">c/${escapeHTML(c.name)}</p>
+                        <p class="text-[11px] cn-text-muted">${formatNumber(c.members)} members</p>
+                      </div>
+                    </div>
+                    <button onclick="toggleJoinCommunity('${c.id}', event)" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold ${isJoined ? 'border cn-border cn-text-secondary' : 'cn-btn-primary'}">
+                      ${isJoined ? 'Joined' : 'Join'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const sortBtn = (id, label, icon) => `
+        <button onclick="setSort('${id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ${ui.sortBy === id ? 'cn-brand-soft' : 'cn-text-muted cn-hover'}">
+          <span>${icon}</span><span>${label}</span>
+        </button>
+      `;
+
+      const controlsHTML = `
+        <div class="cn-card border rounded-2xl p-3 mb-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1">
+              ${sortBtn('hot', 'Hot', '🔥')}
+              ${sortBtn('new', 'New', '✨')}
+              ${sortBtn('top', 'Top', '🏆')}
+            </div>
+            ${ui.searchQuery ? `<span class="text-xs cn-text-muted">Results for "<b>${escapeHTML(ui.searchQuery)}</b>"</span>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${ALL_FLAIRS.map(flair => `
+              <button onclick="setFlairFilter('${flair}')" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                ui.flairFilter === flair
+                  ? 'cn-btn-primary border-transparent'
+                  : 'cn-border cn-text-secondary cn-hover'
+              }">
+                ${flair}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const posts = getFilteredPosts();
+      const postsHTML = posts.length
+        ? posts.map(p => renderPostCard(p)).join('')
+        : `
+          <div class="cn-card border rounded-2xl p-10 text-center">
+            <p class="text-3xl mb-2">🔍</p>
+            <h3 class="font-display text-base font-bold cn-text-primary mb-1">No discussions found</h3>
+            <p class="text-sm cn-text-muted mb-4">Try clearing your search or flair filter, or start a new thread.</p>
+            <button onclick="openCreatePostModal()" class="px-5 py-2 rounded-full cn-btn-primary text-sm font-bold">Create a Post</button>
+          </div>
+        `;
+
+      main.innerHTML = headerHTML + controlsHTML + `<div class="space-y-3">${postsHTML}</div>`;
+    }
+
+    function renderPostCard(post) {
+      const comm = state.communities.find(c => c.id === post.community) || { name: post.community, icon: '💬', color: '#0D9488' };
+      const vote = state.userVotes[post.id] || 0;
+      const isSaved = state.savedPostIds.includes(post.id);
+      const isJoined = state.joinedCommunities.includes(post.community);
+      const commentCount = countAllComments(post.comments);
+      const flairClass = FLAIR_STYLES[post.flair] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+
+      return `
+        <article onclick="navigatePost('${post.id}')" class="cn-card border hover:border-slate-400 dark:hover:border-slate-600 rounded-2xl p-4 cursor-pointer transition-all shadow-2xs">
+          <!-- Post Header -->
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-1.5 flex-wrap text-xs cn-text-muted min-w-0">
+              <button onclick="event.stopPropagation(); navigateCommunity('${post.community}')" class="flex items-center gap-1.5 font-bold cn-text-primary hover:underline">
+                <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px]" style="background-color: ${comm.color}20">${comm.icon}</span>
+                <span>c/${escapeHTML(comm.name)}</span>
+              </button>
+              <span>•</span>
+              <span class="truncate">u/${escapeHTML(post.author)}</span>
+              <span class="px-1.5 py-0.5 rounded cn-subtle text-[10px] font-semibold cn-text-secondary">${escapeHTML(post.authorRole)}</span>
+              <span>•</span>
+              <span>${timeAgo(post.createdAt)}</span>
+            </div>
+            ${!isJoined && ui.view !== 'community' ? `
+              <button onclick="toggleJoinCommunity('${post.community}', event)" class="shrink-0 px-3 py-1 rounded-full cn-btn-primary text-xs font-bold transition-colors">
+                Join
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Flair & Title -->
+          <div class="mb-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-1.5 ${flairClass}">${escapeHTML(post.flair)}</span>
+            <h2 class="font-display text-base sm:text-lg font-bold cn-text-primary leading-snug">${escapeHTML(post.title)}</h2>
+          </div>
+
+          ${post.link ? `
+            <a href="${escapeHTML(post.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 text-xs font-semibold cn-brand-text hover:underline mb-2">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              <span>${escapeHTML(post.link)}</span>
+            </a>
+          ` : ''}
+
+          ${post.image ? `
+            <div class="mb-3 rounded-xl overflow-hidden border cn-border max-h-80">
+              <img src="${escapeHTML(post.image)}" alt="Post attachment" onerror="this.parentElement.style.display='none'" class="w-full h-auto object-cover" />
+            </div>
+          ` : ''}
+
+          <!-- Body Preview -->
+          <p class="text-sm cn-text-secondary line-clamp-3 whitespace-pre-line mb-3 leading-relaxed">${escapeHTML(post.body)}</p>
+
+          <!-- Pill Action Bar -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <div onclick="event.stopPropagation()" class="flex items-center rounded-full cn-subtle overflow-hidden">
+              <button onclick="votePost('${post.id}', 1, event)" aria-label="Upvote" class="p-1.5 pl-2.5 cn-hover transition-colors ${vote === 1 ? 'cn-upvote-active' : 'cn-text-secondary'}">
+                <svg class="w-4 h-4" fill="${vote === 1 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+              </button>
+              <span class="text-xs font-bold px-1.5" style="color: ${vote === 1 ? 'var(--upvote-color)' : vote === -1 ? 'var(--downvote-color)' : 'var(--text-primary)'}">${formatNumber(post.score)}</span>
+              <button onclick="votePost('${post.id}', -1, event)" aria-label="Downvote" class="p-1.5 pr-2.5 cn-hover transition-colors ${vote === -1 ? 'cn-downvote-active' : 'cn-text-secondary'}">
+                <svg class="w-4 h-4" fill="${vote === -1 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <button onclick="event.stopPropagation(); navigatePost('${post.id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full cn-subtle cn-hover text-xs font-semibold cn-text-secondary transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <span>${commentCount}</span>
+            </button>
+
+            <button onclick="sharePost('${post.id}', event)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full cn-subtle cn-hover text-xs font-semibold cn-text-secondary transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              <span>Share</span>
+            </button>
+
+            <button onclick="toggleSavePost('${post.id}', event)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full cn-subtle cn-hover text-xs font-semibold transition-colors ${isSaved ? 'cn-brand-text' : 'cn-text-secondary'}">
+              <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              <span>${isSaved ? 'Saved' : 'Save'}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPostDetailView(main) {
+      const post = state.posts.find(p => p.id === ui.activePostId);
+      if (!post) { navigateHome(); return; }
+
+      const comm = state.communities.find(c => c.id === post.community) || { name: post.community, icon: '💬', color: '#0D9488' };
+      const vote = state.userVotes[post.id] || 0;
+      const isSaved = state.savedPostIds.includes(post.id);
+      const commentCount = countAllComments(post.comments);
+      const flairClass = FLAIR_STYLES[post.flair] || 'bg-slate-100 text-slate-700';
+
+      const sortedComments = [...post.comments].sort((a, b) => {
+        if (ui.commentSort === 'new') return b.createdAt - a.createdAt;
+        return b.score - a.score;
+      });
+
+      main.innerHTML = `
+        <div class="mb-3">
+          <button onclick="ui.activeCommunity ? navigateCommunity(ui.activeCommunity) : navigateHome()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full cn-card border cn-border text-xs font-semibold cn-hover transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Back to Feed
+          </button>
+        </div>
+
+        <div class="cn-card border rounded-2xl p-4 sm:p-6 shadow-xs">
+          <div class="flex items-center gap-2 flex-wrap text-xs cn-text-muted mb-3">
+            <button onclick="navigateCommunity('${post.community}')" class="flex items-center gap-1.5 font-bold cn-text-primary hover:underline">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs" style="background-color: ${comm.color}20">${comm.icon}</span>
+              <span>c/${escapeHTML(comm.name)}</span>
+            </button>
+            <span>•</span>
+            <span>Posted by u/${escapeHTML(post.author)}</span>
+            <span class="px-1.5 py-0.5 rounded cn-subtle text-[10px] font-semibold cn-text-secondary">${escapeHTML(post.authorRole)}</span>
+            <span>•</span>
+            <span>${timeAgo(post.createdAt)}</span>
+          </div>
+
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold mb-2 ${flairClass}">${escapeHTML(post.flair)}</span>
+          <h1 class="font-display text-xl sm:text-2xl font-extrabold cn-text-primary leading-snug mb-3">${escapeHTML(post.title)}</h1>
+
+          ${post.link ? `
+            <a href="${escapeHTML(post.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold cn-brand-text hover:underline mb-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              <span>${escapeHTML(post.link)}</span>
+            </a>
+          ` : ''}
+
+          ${post.image ? `
+            <div class="mb-4 rounded-xl overflow-hidden border cn-border">
+              <img src="${escapeHTML(post.image)}" alt="Post attachment" onerror="this.parentElement.style.display='none'" class="w-full h-auto object-cover" />
+            </div>
+          ` : ''}
+
+          <div class="text-sm sm:text-[15px] cn-text-secondary whitespace-pre-line leading-relaxed mb-5">${escapeHTML(post.body)}</div>
+
+          <div class="flex items-center gap-2 flex-wrap pb-5 border-b cn-border">
+            <div class="flex items-center rounded-full cn-subtle overflow-hidden">
+              <button onclick="votePost('${post.id}', 1)" class="p-1.5 pl-3 cn-hover ${vote === 1 ? 'cn-upvote-active' : 'cn-text-secondary'}">
+                <svg class="w-4 h-4" fill="${vote === 1 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+              </button>
+              <span class="text-xs font-bold px-1.5" style="color: ${vote === 1 ? 'var(--upvote-color)' : vote === -1 ? 'var(--downvote-color)' : 'var(--text-primary)'}">${formatNumber(post.score)}</span>
+              <button onclick="votePost('${post.id}', -1)" class="p-1.5 pr-3 cn-hover ${vote === -1 ? 'cn-downvote-active' : 'cn-text-secondary'}">
+                <svg class="w-4 h-4" fill="${vote === -1 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+            <div class="px-3 py-1.5 rounded-full cn-subtle text-xs font-semibold cn-text-secondary">💬 ${commentCount} Comments</div>
+            <button onclick="sharePost('${post.id}')" class="px-3 py-1.5 rounded-full cn-subtle cn-hover text-xs font-semibold cn-text-secondary">Share</button>
+            <button onclick="toggleSavePost('${post.id}')" class="px-3 py-1.5 rounded-full cn-subtle cn-hover text-xs font-semibold ${isSaved ? 'cn-brand-text' : 'cn-text-secondary'}">${isSaved ? 'Saved' : 'Save'}</button>
+          </div>
+
+          <form onsubmit="handleAddTopComment(event, '${post.id}')" class="my-5">
+            <textarea id="topCommentInput" rows="3" placeholder="${state.currentUser ? `Add a comment as u/${state.currentUser.username}...` : 'Sign in with Gmail to join the discussion...'}" onfocus="if(!state.currentUser){ this.blur(); openAuthModal('login'); }" class="w-full p-3.5 rounded-2xl cn-input text-sm resize-y"></textarea>
+            <div class="flex justify-end mt-2">
+              <button type="submit" class="px-5 py-2 rounded-full cn-btn-primary text-xs sm:text-sm font-bold transition-colors">Comment</button>
+            </div>
+          </form>
+
+          <div class="flex items-center gap-2 mb-4 text-xs">
+            <span class="cn-text-muted font-semibold">Sort by:</span>
+            <select onchange="ui.commentSort = this.value; renderMainContent();" class="bg-transparent font-bold cn-text-primary focus:outline-none cursor-pointer">
+              <option value="best" ${ui.commentSort === 'best' ? 'selected' : ''} class="dark:bg-slate-900">Best</option>
+              <option value="top" ${ui.commentSort === 'top' ? 'selected' : ''} class="dark:bg-slate-900">Top</option>
+              <option value="new" ${ui.commentSort === 'new' ? 'selected' : ''} class="dark:bg-slate-900">New</option>
+            </select>
+          </div>
+
+          <div class="space-y-4">
+            ${sortedComments.length ? sortedComments.map(c => renderCommentNode(post.id, c, 0)).join('') : '<p class="text-sm cn-text-muted text-center py-6">No comments yet. Be the first to share your perspective!</p>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCommentNode(postId, comment, depth) {
+      const isCollapsed = ui.collapsedComments.has(comment.id);
+      const vote = state.userVotes[comment.id] || 0;
+      const replyCount = countAllComments(comment.replies || []);
+
+      if (isCollapsed) {
+        return `
+          <div class="flex items-center gap-2 py-1.5 text-xs cn-text-muted">
+            <button onclick="toggleCollapseComment('${comment.id}')" class="w-5 h-5 rounded-full cn-subtle hover:cn-brand-text flex items-center justify-center font-bold">+</button>
+            <span class="font-bold cn-text-primary">u/${escapeHTML(comment.author)}</span>
+            <span>• ${timeAgo(comment.createdAt)}</span>
+            <span class="italic">(${replyCount + 1} hidden)</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative">
+          <div class="flex items-center gap-1.5 flex-wrap text-xs mb-1">
+            <div class="w-6 h-6 rounded-full cn-subtle text-[10px] font-bold flex items-center justify-center cn-text-primary">
+              ${escapeHTML(comment.author.slice(0, 2).toUpperCase())}
+            </div>
+            <span class="font-bold cn-text-primary">u/${escapeHTML(comment.author)}</span>
+            <span class="px-1.5 py-0.5 rounded cn-subtle text-[10px] font-medium cn-text-secondary">${escapeHTML(comment.authorRole)}</span>
+            <span class="cn-text-muted">• ${timeAgo(comment.createdAt)}</span>
+          </div>
+
+          <div class="flex">
+            <button onclick="toggleCollapseComment('${comment.id}')" title="Collapse thread" class="thread-line-btn w-6 shrink-0 flex justify-center pt-1 cursor-pointer focus:outline-none">
+              <div class="thread-line h-full rounded-full"></div>
+            </button>
+            <div class="flex-1 min-w-0 pb-1">
+              <p class="text-sm cn-text-secondary whitespace-pre-line leading-relaxed mb-2">${escapeHTML(comment.body)}</p>
+
+              <div class="flex items-center gap-3 text-xs cn-text-muted mb-2">
+                <div class="flex items-center gap-1">
+                  <button onclick="voteComment('${postId}', '${comment.id}', 1)" class="p-1 rounded cn-hover ${vote === 1 ? 'cn-upvote-active' : ''}">
+                    <svg class="w-3.5 h-3.5" fill="${vote === 1 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                  </button>
+                  <span class="font-bold" style="color: ${vote === 1 ? 'var(--upvote-color)' : vote === -1 ? 'var(--downvote-color)' : 'var(--text-primary)'}">${formatNumber(comment.score)}</span>
+                  <button onclick="voteComment('${postId}', '${comment.id}', -1)" class="p-1 rounded cn-hover ${vote === -1 ? 'cn-downvote-active' : ''}">
+                    <svg class="w-3.5 h-3.5" fill="${vote === -1 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                </div>
+                <button onclick="openInlineReply('${comment.id}')" class="font-semibold hover:cn-text-primary">💬 Reply</button>
+              </div>
+
+              ${ui.activeReplyBoxId === comment.id ? `
+                <form onsubmit="handleAddNestedReply(event, '${postId}', '${comment.id}')" class="mb-3 mt-1">
+                  <textarea id="replyInput_${comment.id}" rows="2" required placeholder="Reply to u/${escapeHTML(comment.author)}..." class="w-full p-2.5 rounded-xl cn-input text-xs sm:text-sm"></textarea>
+                  <div class="flex justify-end gap-2 mt-1.5">
+                    <button type="button" onclick="ui.activeReplyBoxId = null; renderMainContent();" class="px-3 py-1 rounded-full text-xs font-semibold cn-text-muted cn-hover">Cancel</button>
+                    <button type="submit" class="px-4 py-1 rounded-full cn-btn-primary text-xs font-bold">Reply</button>
+                  </div>
+                </form>
+              ` : ''}
+
+              ${comment.replies && comment.replies.length ? `
+                <div class="mt-2 space-y-3">
+                  ${comment.replies.map(r => renderCommentNode(postId, r, depth + 1)).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfileView(main) {
+      const u = state.currentUser;
+      if (!u) return;
+
+      const userPosts = state.posts.filter(p => p.author === u.username);
+      const savedPosts = state.posts.filter(p => state.savedPostIds.includes(p.id));
+      const userComments = [];
+      function collectComments(post, list) {
+        for (const c of list) {
+          if (c.author === u.username) userComments.push({ post, comment: c });
+          if (c.replies) collectComments(post, c.replies);
+        }
+      }
+      state.posts.forEach(p => collectComments(p, p.comments));
+
+      const tabBtn = (id, label, count) => `
+        <button onclick="ui.profileTab = '${id}'; renderMainContent();" class="px-4 py-2.5 text-sm font-bold border-b-2 transition-colors" style="border-color: ${ui.profileTab === id ? 'var(--brand-primary)' : 'transparent'}; color: ${ui.profileTab === id ? 'var(--brand-primary)' : 'var(--text-muted)'}">
+          ${label} (${count})
+        </button>
+      `;
+
+      let tabContent = '';
+      if (ui.profileTab === 'posts') {
+        tabContent = userPosts.length
+          ? `<div class="space-y-3">${userPosts.map(p => renderPostCard(p)).join('')}</div>`
+          : `<div class="cn-card border rounded-2xl p-8 text-center text-sm cn-text-muted">You haven't published any posts yet.</div>`;
+      } else if (ui.profileTab === 'saved') {
+        tabContent = savedPosts.length
+          ? `<div class="space-y-3">${savedPosts.map(p => renderPostCard(p)).join('')}</div>`
+          : `<div class="cn-card border rounded-2xl p-8 text-center text-sm cn-text-muted">No saved posts yet.</div>`;
+      } else {
+        tabContent = userComments.length
+          ? `<div class="space-y-3">${userComments.map(({ post, comment }) => `
+              <div onclick="navigatePost('${post.id}')" class="cn-card border rounded-2xl p-4 cursor-pointer cn-hover">
+                <p class="text-xs cn-text-muted mb-1">Commented on <span class="font-bold cn-text-primary">${escapeHTML(post.title)}</span> • ${timeAgo(comment.createdAt)}</p>
+                <p class="text-sm cn-text-secondary">${escapeHTML(comment.body)}</p>
+              </div>
+            `).join('')}</div>`
+          : `<div class="cn-card border rounded-2xl p-8 text-center text-sm cn-text-muted">You haven't commented yet.</div>`;
+      }
+
+      main.innerHTML = `
+        <div class="cn-card border rounded-2xl p-5 sm:p-6 mb-4">
+          <div class="flex items-center gap-4 flex-wrap">
+            <div class="w-16 h-16 rounded-2xl text-white text-2xl font-extrabold flex items-center justify-center shadow-md" style="background-color: ${u.color}">${escapeHTML(u.initials)}</div>
+            <div class="flex-1 min-w-0">
+              <h1 class="font-display text-xl font-extrabold cn-text-primary">u/${escapeHTML(u.username)}</h1>
+              <p class="text-sm font-semibold cn-brand-text">${escapeHTML(u.role)}</p>
+              <p class="text-xs cn-text-muted mt-0.5">${escapeHTML(u.email)} • ${escapeHTML(u.authProvider)}</p>
+            </div>
+            <div class="text-right cn-subtle px-4 py-2 rounded-xl">
+              <p class="font-display text-lg font-extrabold cn-text-primary">${formatNumber(u.karma)}</p>
+              <p class="text-[11px] cn-text-muted font-semibold">Total Karma</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mt-5 border-b cn-border">
+            ${tabBtn('posts', 'Posts', userPosts.length)}
+            ${tabBtn('comments', 'Comments', userComments.length)}
+            ${tabBtn('saved', 'Saved', savedPosts.length)}
+          </div>
+        </div>
+        ${tabContent}
+      `;
+    }
+
+    function renderRightSidebar() {
+      const right = document.getElementById('rightSidebar');
+
+      if (ui.view === 'community' && ui.activeCommunity) {
+        const comm = state.communities.find(c => c.id === ui.activeCommunity);
+        if (comm) {
+          right.innerHTML = `
+            <div class="cn-card border rounded-2xl p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider cn-text-muted mb-2">About c/${escapeHTML(comm.name)}</h3>
+              <p class="text-sm cn-text-secondary mb-4 leading-relaxed">${escapeHTML(comm.description)}</p>
+              <div class="grid grid-cols-2 gap-2 py-3 border-y cn-border mb-4">
+                <div>
+                  <p class="font-display text-base font-extrabold cn-text-primary">${formatNumber(comm.members)}</p>
+                  <p class="text-xs cn-text-muted">Members</p>
+                </div>
+                <div>
+                  <p class="font-display text-base font-extrabold text-emerald-500 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    ${formatNumber(comm.online)}
+                  </p>
+                  <p class="text-xs cn-text-muted">Online now</p>
+                </div>
+              </div>
+              <button onclick="openCreatePostModal('${comm.id}')" class="w-full h-10 rounded-full cn-btn-primary text-sm font-bold transition-colors">
+                + Create Post
+              </button>
+            </div>
+
+            <div class="cn-card border rounded-2xl p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider cn-text-muted mb-3">Community Rules</h3>
+              <div class="space-y-1.5">
+                ${(comm.rules || []).map((r, i) => `
+                  <div class="border cn-border rounded-xl overflow-hidden">
+                    <button onclick="ui.openRuleIdx = ui.openRuleIdx === ${i} ? -1 : ${i}; renderRightSidebar();" class="w-full px-3 py-2 text-left text-xs font-semibold cn-text-primary flex items-center justify-between cn-hover">
+                      <span>${i + 1}. Rule #${i + 1}</span>
+                      <span>${ui.openRuleIdx === i ? '−' : '+'}</span>
+                    </button>
+                    ${ui.openRuleIdx === i ? `<div class="px-3 pb-2.5 text-xs cn-text-secondary leading-relaxed">${escapeHTML(r)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          return;
+        }
+      }
+
+      const trendingTopics = [
+        { tag: 'AI & Jobs', title: 'AI Coding Agents & Junior Bar', count: '2.8k discussions' },
+        { tag: 'Company Culture', title: '4-Day RTO vs Distributed Teams', count: '1.9k discussions' },
+        { tag: 'Salary & Offers', title: 'Series B AI Startup vs Legacy IT', count: '1.4k discussions' },
+        { tag: 'Career Journey', title: 'QA Automation to AI PM Pivots', count: '1.1k discussions' }
+      ];
+
+      right.innerHTML = `
+        <!-- About CrewNest Card with Custom SVG Logo -->
+        <div class="cn-card border rounded-2xl p-4">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-hover));">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none">
+                <path d="M5 18.5C7.8 23.2 12.2 25.5 16 25.5C19.8 25.5 24.2 23.2 27 18.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="11" cy="11" r="2.2" fill="#FFFFFF"/>
+                <circle cx="16" cy="8.5" r="2.5" fill="#FBBF24"/>
+                <circle cx="21" cy="11" r="2.2" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-extrabold cn-text-primary leading-tight">About CrewNest</h3>
+              <p class="text-[11px] text-emerald-500 font-semibold">● 9.4k professionals online</p>
+            </div>
+          </div>
+          <p class="text-xs cn-text-secondary leading-relaxed mb-3">A dedicated community for working professionals to candidly discuss jobs, AI workflows, salary offers, and company culture.</p>
+          <button onclick="openCreatePostModal()" class="w-full h-9 rounded-full cn-btn-primary text-xs font-bold transition-colors">
+            Start a Discussion
+          </button>
+        </div>
+
+        <!-- Trending Professional Topics -->
+        <div class="cn-card border rounded-2xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider cn-text-muted mb-3">🔥 Trending Topics</h3>
+          <div class="space-y-3">
+            ${trendingTopics.map(t => `
+              <button onclick="setFlairFilter('${t.tag}'); ui.view='feed'; renderMainContent();" class="w-full text-left group">
+                <p class="text-xs font-bold cn-text-primary group-hover:cn-brand-text transition-colors">${t.title}</p>
+                <p class="text-[11px] cn-text-muted">${t.count}</p>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Suggested Communities -->
+        <div class="cn-card border rounded-2xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider cn-text-muted mb-3">Suggested Communities</h3>
+          <div class="space-y-3">
+            ${state.communities.slice(0, 5).map(c => {
+              const isJoined = state.joinedCommunities.includes(c.id);
+              return `
+                <div class="flex items-center justify-between gap-2">
+                  <button onclick="navigateCommunity('${c.id}')" class="flex items-center gap-2.5 min-w-0 text-left group">
+                    <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm shrink-0" style="background-color: ${c.color}20">${c.icon}</span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold cn-text-primary group-hover:underline truncate">c/${escapeHTML(c.name)}</p>
+                      <p class="text-[11px] cn-text-muted">${formatNumber(c.members)} members</p>
+                    </div>
+                  </button>
+                  <button onclick="toggleJoinCommunity('${c.id}')" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold transition-colors ${isJoined ? 'border cn-border cn-text-secondary' : 'cn-btn-primary'}">
+                    ${isJoined ? 'Joined' : 'Join'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       9. BOOTSTRAP
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyThemeAndPalette();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
